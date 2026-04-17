@@ -1,0 +1,26 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<div class="container">
+    <div class="form-container">
+        <h2>{% if employee %}Edit{% else %}Add{% endif %} Employee</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="name" placeholder="Name" value="{{ employee.name|default:'' }}" required>
+            <input type="email" name="email" placeholder="Email" value="{{ employee.email|default:'' }}" required>
+            <input type="number" name="age" placeholder="Age" value="{{ employee.age|default:'' }}" required>
+
+            <button class="btn btn-add">Save</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

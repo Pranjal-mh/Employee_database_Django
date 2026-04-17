@@ -1,0 +1,93 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<div class="container">
+
+
+<div style="margin-bottom:20px;">
+    <h2 style="color:#2c3e50;">Welcome 👋</h2>
+    <p style="color:#666;">Manage your employees in a simple and clean way</p>
+</div>
+
+    <!-- Header -->
+    <div class="header">
+        <h1>Employee Dashboard</h1>
+        <a href="{% url 'employee_create' %}" class="btn btn-add">+ Add Employee</a>
+    </div>
+
+    <div class="header">
+    <h1>🔥 Employee Dashboard</h1>
+    <a href="{% url 'employee_create' %}" class="btn btn-add">+ Add</a>
+</div>
+
+    <!-- Search -->
+    <div class="search-box">
+        <form method="GET">
+            <input type="text" name="search" placeholder="Search employee..." value="{{ search_query }}">
+            <button class="btn btn-view">Search</button>
+        </form>
+    </div>
+
+    <!-- Cards -->
+    <div class="cards">
+        <div class="card">
+            <h3>Total Employees</h3>
+            <p>{{ total_employees }}</p>
+        </div>
+        <div class="card">
+            <h3>Average Age</h3>
+            <p>{{ avg_age|default:"N/A" }}</p>
+        </div>
+    </div>
+
+    <!-- Table -->
+    <div class="table-container">
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Employee</th>
+                <th>Email</th>
+                <th>Age</th>
+                <th>Actions</th>
+            </tr>
+
+            {% for emp in employees %}
+            <tr>
+                <td>{{ emp.id }}</td>
+                <td>
+                    <img src="https://ui-avatars.com/api/?name={{ emp.name }}" width="35" style="border-radius:50%">
+                    {{ emp.name }}
+                </td>
+                <td>{{ emp.email }}</td>
+                <td>{{ emp.age }}</td>
+                <td>
+                    <a href="{% url 'employee_details' emp.id %}" class="btn btn-view">View</a>
+                    <a href="{% url 'employee_update' emp.id %}" class="btn btn-edit">Edit</a>
+                    <a href="{% url 'employee_delete' emp.id %}" class="btn btn-delete">Delete</a>
+                </td>
+
+                <td>
+    <img src="https://ui-avatars.com/api/?name={{ emp.name }}&background=4A90E2&color=fff"
+         width="35"
+         style="border-radius:50%; margin-right:5px;">
+    {{ emp.name }}
+</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5">No Employees Found</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>

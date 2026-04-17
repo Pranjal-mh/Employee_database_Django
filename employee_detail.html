@@ -1,0 +1,23 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Details</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<div class="container">
+    <div class="detail-card">
+        <img src="https://ui-avatars.com/api/?name={{ employee.name }}" width="80" style="border-radius:50%">
+        <h2>{{ employee.name }}</h2>
+        <p>Email: {{ employee.email }}</p>
+        <p>Age: {{ employee.age }}</p>
+
+        <br>
+        <a href="{% url 'employee_update' employee.id %}" class="btn btn-edit">Edit</a>
+    </div>
+</div>
+
+</body>
+</html>
